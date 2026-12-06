@@ -50,6 +50,15 @@ Overrides take a hex color such as `#0f1522` or `#abc`. An empty or invalid valu
 - The panel background and fonts come from your VS Code theme. Diff line colors come from Claude Code's own diff renderer; the palette colors the header and border.
 - A successful `Edit`/`Write` row is replaced by the diff card, so VS Code's own buttons on that row aren't shown.
 
+## Update
+
+From a shell, then restart Claude Code (or open a new chat):
+
+```
+claude plugin marketplace update claude-rtl-chat
+claude plugin update rtl-chat@claude-rtl-chat
+```
+
 ## Uninstall
 
 ```
@@ -85,6 +94,15 @@ claude plugin test .
 ```
 
 سؤال اضافه کردن marketplace را با `y` تأیید کنید و scope را **user** بگذارید.
+
+### آپدیت
+
+در ترمینال (PowerShell یا cmd) این دو دستور را بزنید و بعد Claude Code را ری‌استارت کنید یا یک گفتگوی جدید باز کنید:
+
+```
+claude plugin marketplace update claude-rtl-chat
+claude plugin update rtl-chat@claude-rtl-chat
+```
 
 ### تنظیم رنگ
 

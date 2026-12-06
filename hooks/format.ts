@@ -70,13 +70,38 @@ export function splitBlocks(md: string): Block[] {
       lastWasP = false
     } else {
       const prev = out[out.length - 1]
-      if (lastWasP && prev?.kind === 'rtl') prev.text += ' ' + line.trim()
+      // Keep the author's line breaks: each line is drawn as its own RTL row.
+      if (lastWasP && prev?.kind === 'rtl') prev.text += '\n' + line.trim()
       else out.push({ kind: 'rtl', style: 'p', marker: '', indent: 0, text: line.trim() })
       lastWasP = true
     }
   }
   flush()
   return out
+}
+
+// A plugin's Markdown only makes https:, http: and file: links clickable, so file paths become file:/// URLs.
+export function toFileUrl(href: string, cwd: string): string {
+  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(href) || /^(mailto|tel):/i.test(href) || href.startsWith('#')) return href
+  const hash = href.indexOf('#')
+  const path = hash < 0 ? href : href.slice(0, hash)
+  const fragment = hash < 0 ? '' : href.slice(hash)
+  const isAbsolute = /^[A-Za-z]:[\\/]/.test(path) || /^[\\/]/.test(path)
+  if (!isAbsolute && !cwd) return href
+  const full = (isAbsolute ? path : `${cwd.replace(/[\\/]+$/, '')}/${path.replace(/^\.[\\/]/, '')}`).replace(/\\/g, '/')
+  return encodeURI('file:///' + full.replace(/^\/+/, '')) + fragment
+}
+
+// shortcut: a `[x](y)` written inside inline code is rewritten too; fenced blocks are skipped.
+export function linkFiles(md: string, cwd: string): string {
+  let inFence = false
+  return md
+    .split('\n')
+    .map(line => {
+      if (/^\s*(```|~~~)/.test(line)) inFence = !inFence
+      return inFence ? line : line.replace(/\]\(([^)\s]+)\)/g, (_, href: string) => `](${toFileUrl(href, cwd)})`)
+    })
+    .join('\n')
 }
 
 export type Span = { t: 'text' | 'bold' | 'code'; s: string } | { t: 'link'; s: string; href: string }

@@ -1,6 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 
-import { resolveColors, splitBlocks, toUnified } from './format.ts'
+import { linkFiles, resolveColors, splitBlocks, toFileUrl, toUnified } from './format.ts'
 
 test('Persian lines go RTL; code, tables and English stay markdown', () => {
   const blocks = splitBlocks([
@@ -18,7 +18,7 @@ test('Persian lines go RTL; code, tables and English stay markdown', () => {
   ].join('\n'))
 
   expect(blocks.map(b => (b.kind === 'rtl' ? b.style : 'md'))).toEqual(['h', 'p', 'li', 'li', 'md'])
-  expect(blocks[1]).toMatchObject({ text: 'این تابع (`get_items`) لیست را برمی‌گرداند و ادامهٔ همان پاراگراف.' })
+  expect(blocks[1]).toMatchObject({ text: 'این تابع (`get_items`) لیست را برمی‌گرداند\nو ادامهٔ همان پاراگراف.' })
   expect(blocks[3]).toMatchObject({ marker: '2.' })
   expect(blocks[4]).toMatchObject({ text: expect.stringContaining('# کامنت فارسی داخل کد') })
 })
@@ -37,7 +37,30 @@ test('colors: palette, hex overrides, and bad values fall back', () => {
   expect([c.card, c.accent, c.text, c.border]).toEqual(['#123456', '#e0a458', '#abc', '#3a332c'])
 })
 
+test('file links become file:/// URLs; web links and code fences stay', () => {
+  const cwd = 'G:\\work\\app\\'
+  expect(toFileUrl('src/a b.ts#L42', cwd)).toBe('file:///G:/work/app/src/a%20b.ts#L42')
+  expect(toFileUrl('./src/a.ts', cwd)).toBe('file:///G:/work/app/src/a.ts')
+  expect(toFileUrl('C:/Users/x/a.py', cwd)).toBe('file:///C:/Users/x/a.py')
+  expect(toFileUrl('/home/x/a.py', '/srv')).toBe('file:///home/x/a.py')
+  expect(toFileUrl('https://example.com/a', cwd)).toBe('https://example.com/a')
+  expect(toFileUrl('#top', cwd)).toBe('#top')
+  const md = 'see [a](src/a.ts)\n```\n[b](src/b.ts)\n```\n[c](https://x.io)'
+  expect(linkFiles(md, '/w')).toBe('see [a](file:///w/src/a.ts)\n```\n[b](src/b.ts)\n```\n[c](https://x.io)')
+})
+
 const MSG = { plugin: 'rtl-chat', component: 'AssistantMessage' } as const
+
+test('lines stay separate and file links point at the session directory', async ($, on) => {
+  on('session.cwd', () => '/w')
+  const text = 'سطر اول\nسطر دوم با [فایل](src/a.ts)\n\nSee [b](src/b.ts)'
+  const ui = await $.ui.mount({ ...MSG, surface: 'vscode', props: { text, isFirstOfReply: true } })
+  const first = await ui.find({ type: 'Text', text: /سطر اول/ })
+  expect(first?.text).not.toMatch(/سطر دوم/)
+  expect(await ui.find({ type: 'Markdown', props: { text: '↳ [فایل](file:///w/src/a.ts)' } })).toBeDefined()
+  expect(await ui.find({ type: 'Markdown', props: { text: 'See [b](file:///w/src/b.ts)' } })).toBeDefined()
+  await ui.unmount()
+})
 
 test('a user card color reaches the drawing', { options: { cardColor: '#222222' } }, async $ => {
   const ui = await $.ui.mount({ ...MSG, surface: 'vscode', props: { text: 'سلام', isFirstOfReply: true } })
