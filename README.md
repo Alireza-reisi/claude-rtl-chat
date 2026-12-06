@@ -14,18 +14,18 @@ The terminal UI is left unchanged.
 At the prompt of a Claude Code terminal session:
 
 ```
-/plugin install rtl-chat --marketplace AlirezaReisi/claude-rtl-chat
+/plugin install rtl-chat --marketplace Alireza-reisi/claude-rtl-chat
 ```
 
 or from a shell:
 
 ```
-claude plugin install rtl-chat --marketplace AlirezaReisi/claude-rtl-chat
+claude plugin install rtl-chat --marketplace Alireza-reisi/claude-rtl-chat
 ```
 
 Answer `y` to add the marketplace, then pick the **user** scope. You'll get a screen to set the colors; the defaults are fine.
 
-In the Desktop app (where `/plugin` doesn't run): click **+** next to the prompt box → **Plugins** → **Add marketplace** with `AlirezaReisi/claude-rtl-chat` → **Add plugin**.
+In the Desktop app (where `/plugin` doesn't run): click **+** next to the prompt box → **Plugins** → **Add marketplace** with `Alireza-reisi/claude-rtl-chat` → **Add plugin**.
 
 ## Colors
 
@@ -81,7 +81,7 @@ claude plugin test .
 در ترمینال Claude Code:
 
 ```
-/plugin install rtl-chat --marketplace AlirezaReisi/claude-rtl-chat
+/plugin install rtl-chat --marketplace Alireza-reisi/claude-rtl-chat
 ```
 
 سؤال اضافه کردن marketplace را با `y` تأیید کنید و scope را **user** بگذارید.

@@ -2,9 +2,9 @@
   "name": "rtl-chat",
   "version": "0.1.0",
   "description": "Right-to-left Persian/Arabic replies in a colored card, and syntax-highlighted diffs under Edit/Write rows, for Claude Code in VS Code and Desktop",
-  "author": { "name": "AlirezaReisi" },
-  "homepage": "https://github.com/AlirezaReisi/claude-rtl-chat",
-  "repository": "https://github.com/AlirezaReisi/claude-rtl-chat",
+  "author": { "name": "Alireza-reisi" },
+  "homepage": "https://github.com/Alireza-reisi/claude-rtl-chat",
+  "repository": "https://github.com/Alireza-reisi/claude-rtl-chat",
   "license": "MIT",
   "keywords": ["rtl", "persian", "farsi", "arabic", "theme", "diff", "vscode"],
   "userConfig": {

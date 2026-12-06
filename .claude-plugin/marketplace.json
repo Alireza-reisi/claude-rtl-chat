@@ -1,5 +1,6 @@
 {
   "name": "claude-rtl-chat",
-  "owner": { "name": "AlirezaReisi" },
+  "description": "Right-to-left (Persian/Arabic) reading and colored diffs for Claude Code in VS Code and Desktop",
+  "owner": { "name": "Alireza-reisi" },
   "plugins": [{ "name": "rtl-chat", "source": "./" }]
 }
