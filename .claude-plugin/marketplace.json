@@ -1,0 +1,5 @@
+{
+  "name": "claude-rtl-chat",
+  "owner": { "name": "AlirezaReisi" },
+  "plugins": [{ "name": "rtl-chat", "source": "./" }]
+}

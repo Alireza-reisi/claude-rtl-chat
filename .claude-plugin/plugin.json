@@ -1,0 +1,55 @@
+{
+  "name": "rtl-chat",
+  "version": "0.1.0",
+  "description": "Right-to-left Persian/Arabic replies in a colored card, and syntax-highlighted diffs under Edit/Write rows, for Claude Code in VS Code and Desktop",
+  "author": { "name": "AlirezaReisi" },
+  "homepage": "https://github.com/AlirezaReisi/claude-rtl-chat",
+  "repository": "https://github.com/AlirezaReisi/claude-rtl-chat",
+  "license": "MIT",
+  "keywords": ["rtl", "persian", "farsi", "arabic", "theme", "diff", "vscode"],
+  "userConfig": {
+    "palette": {
+      "type": "string",
+      "title": "Palette",
+      "description": "Base color set: midnight (dark blue), graphite (warm), teal",
+      "options": ["midnight", "graphite", "teal"],
+      "default": "midnight"
+    },
+    "cardColor": {
+      "type": "string",
+      "title": "Card background",
+      "description": "Hex color such as #0f1522; empty uses the palette",
+      "default": ""
+    },
+    "borderColor": {
+      "type": "string",
+      "title": "Card border",
+      "description": "Hex color; empty uses the palette",
+      "default": ""
+    },
+    "accentColor": {
+      "type": "string",
+      "title": "Accent",
+      "description": "Headings, list markers, links and file names; hex color, empty uses the palette",
+      "default": ""
+    },
+    "textColor": {
+      "type": "string",
+      "title": "Text",
+      "description": "Hex color; empty uses the palette",
+      "default": ""
+    },
+    "codeColor": {
+      "type": "string",
+      "title": "Inline code text",
+      "description": "Hex color; empty uses the palette",
+      "default": ""
+    },
+    "codeBackground": {
+      "type": "string",
+      "title": "Inline code background",
+      "description": "Hex color; empty uses the palette",
+      "default": ""
+    }
+  }
+}
